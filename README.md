@@ -1,5 +1,3 @@
-# QVoice
-
 <img width="2090" height="448" alt="Gemini_Generated_Image(3)" src="https://github.com/user-attachments/assets/a79d652a-87b4-40ca-8f0b-9856b7d478f1" />
 
 ```powershell
