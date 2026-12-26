@@ -25,4 +25,3 @@ python -m qwen_tts.cli.demo Qwen/Qwen3-TTS-12Hz-1.7B-Base --ip 127.0.0.1 --port 
 
 Мод Qwen3-TTS (Apache 2.0, The Alibaba Qwen team). Модификации — Qwile Software.
 
-Sanks user
