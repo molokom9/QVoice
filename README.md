@@ -58,9 +58,9 @@ The first startup takes several minutes (model download ~4.5 GB + initialization
 If you prefer keeping `qwen-tts` in a separate directory outside the repo:
 
 ```powershell
-py -3.12 -m venv "$HOME\qwen-tts"
-& "$HOME\qwen-tts\Scripts\Activate.ps1"
-qwen-tts-demo Qwen/Qwen3-TTS-12Hz-1.7B-Base --ip 127.0.0.1 --port 8000 --no-flash-attn
+cd $HOME\QVoice
+.venv\Scripts\Activate.ps1
+python -m qwen_tts.cli.demo Qwen/Qwen3-TTS-12Hz-1.7B-Base --ip 127.0.0.1 --port 8000 --no-flash-attn
 ```
 
 ---
