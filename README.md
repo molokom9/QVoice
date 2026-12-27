@@ -1,4 +1,4 @@
-<img width="1024" height="1024" alt="Gemini_Generated_Image(4)" src="https://github.com/user-attachments/assets/0e9c7688-9ebf-407b-8b8a-af1b936142ea" />
+<img width="1728" height="576" alt="Gemini_Generated_Image(5)" src="https://github.com/user-attachments/assets/86910eda-2f16-40cf-8778-d734afbf4884" />
 
 # QVoice
 
