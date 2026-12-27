@@ -1,3 +1,5 @@
+<img width="1024" height="1024" alt="Gemini_Generated_Image(4)" src="https://github.com/user-attachments/assets/0e9c7688-9ebf-407b-8b8a-af1b936142ea" />
+
 # QVoice
 
 Local **Qwen3-TTS** setup with a web UI for Windows (modified by **Qwile Software**).
