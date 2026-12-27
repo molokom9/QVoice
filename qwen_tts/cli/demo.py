@@ -215,7 +215,7 @@ def _normalize_audio(wav, eps=1e-12, clip=True):
 
     if clip:
         y = np.clip(y, -1.0, 1.0)
-    
+
     if y.ndim > 1:
         y = np.mean(y, axis=-1).astype(np.float32)
 
@@ -307,40 +307,120 @@ T = {
     ),
 }
 
-CSS = """
-:root, .dark {
-  --body-background-fill: #07112b; --body-text-color: #e8eefc; --body-text-color-subdued: #93a5cc;
-  --background-fill-primary: #0d1b40; --background-fill-secondary: #0a1634;
-  --block-background-fill: #0d1b40; --block-border-color: #1d3266; --border-color-primary: #1d3266;
-  --block-label-background-fill: #13275a; --block-label-text-color: #cfe0ff;
-  --block-title-background-fill: transparent; --block-title-text-color: #cfe0ff;
-  --input-background-fill: #08132f; --input-border-color: #24407d; --input-placeholder-color: #6f83ae;
-  --button-primary-background-fill: #2f6bff; --button-primary-background-fill-hover: #4a7fff;
-  --button-primary-text-color: #fff;
-  --button-secondary-background-fill: #162c63; --button-secondary-background-fill-hover: #1d3a80;
-  --button-secondary-text-color: #e8eefc; --color-accent: #4a86ff; --color-accent-soft: #13275a;
-  color-scheme: dark;
-}
-body, gradio-app {background: #07112b !important;}
-.gradio-container {max-width: 1120px !important; margin: 0 auto !important;}
-#top {align-items: center; background: linear-gradient(135deg, #132a66, #0b1a44);
-      border: 1px solid #24407d; border-radius: 16px; padding: 18px 22px; gap: 16px;}
-.brand {display: flex; align-items: center; gap: 14px;}
-.brand h1 {margin: 0; font-size: 30px; color: #fff;}
-.brand p {margin: 2px 0 0; color: #a9bce6;}
-.tg {display: inline-block; background: #229ed9; color: #fff !important; text-decoration: none !important;
-     font-weight: 600; padding: 11px 18px; border-radius: 10px;}
-.steps {display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px;}
-.steps div {background: #0d1b40; border: 1px solid #1d3266; border-radius: 12px; padding: 14px 16px;}
-.steps b {display: block; color: #fff; margin-bottom: 4px;}
-.steps span {color: #93a5cc; font-size: 14px;}
-#foot {text-align: center; color: #93a5cc; font-size: 13px;}
-footer {display: none !important;}
+HEAD = """
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..700&display=swap" rel="stylesheet">
 """
 
-LOGO = ("<svg width='56' height='56' viewBox='0 0 56 56' aria-hidden='true'>"
-        "<rect width='56' height='56' rx='15' fill='#2f6bff'/>"
-        "<g stroke='#fff' stroke-width='4' stroke-linecap='round'>"
+CSS = """
+:root, .dark {
+  --ink: #f0f0f0; --soft: #a0a0a0; --line: #ffffff1c; --panel: linear-gradient(180deg, #171717, #0d0d0d);
+  --body-background-fill: #070707; --body-text-color: #f0f0f0; --body-text-color-subdued: #a0a0a0;
+  --background-fill-primary: #0c0c0c; --background-fill-secondary: #111;
+  --block-background-fill: #0c0c0c; --block-border-color: #ffffff1c; --border-color-primary: #ffffff1c;
+  --block-radius: 12px; --block-shadow: none; --panel-background-fill: transparent;
+  --block-label-background-fill: #171717; --block-label-text-color: #c4c4c4; --block-label-border-color: #ffffff1c;
+  --block-title-background-fill: transparent; --block-title-text-color: #c4c4c4;
+  --block-info-text-color: #a0a0a0;
+  --input-background-fill: #050505; --input-border-color: #ffffff1c; --input-border-color-focus: #ffffff73;
+  --input-placeholder-color: #6b6b6b; --input-shadow: none; --input-shadow-focus: none;
+  --button-primary-background-fill: #f0f0f0; --button-primary-background-fill-hover: #c9c9c9;
+  --button-primary-text-color: #000; --button-primary-text-color-hover: #000; --button-primary-border-color: transparent;
+  --button-secondary-background-fill: #ffffff0d; --button-secondary-background-fill-hover: #ffffff1c;
+  --button-secondary-text-color: #f0f0f0; --button-secondary-border-color: #ffffff1c;
+  --color-accent: #f0f0f0; --color-accent-soft: #ffffff14; --slider-color: #f0f0f0; --loader-color: #f0f0f0;
+  --checkbox-background-color: #050505; --checkbox-background-color-selected: #f0f0f0;
+  --checkbox-border-color: #ffffff40; --checkbox-border-color-selected: #f0f0f0;
+  color-scheme: dark;
+}
+html, body, gradio-app {background: #070707 !important;}
+body::before {content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(1100px 700px at 72% -160px, #3a3a3a, #1b1b1b 42%, transparent) no-repeat,
+              radial-gradient(900px 800px at 0 70%, #1b1b1b, transparent) no-repeat;}
+gradio-app {position: relative; z-index: 1; background: transparent !important;}
+.gradio-container, .gradio-container * {font-family: Geologica, system-ui, sans-serif;}
+.gradio-container {max-width: 1180px !important; width: 100% !important; margin: 0 auto !important;
+                   padding: 0 24px 32px !important; background: transparent !important;}
+.gradio-container .prose {max-width: none;}
+
+#top {align-items: center; flex-wrap: wrap; gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--line);}
+#top > * {flex: 0 0 auto !important; min-width: 0 !important; width: auto !important;}
+#top > #brand {flex: 1 1 auto !important;}
+#top #ui-lang {width: 170px !important; background: transparent; border: 0; padding: 0;}
+.gradio-container main, .gradio-container .app {padding-left: 0 !important; padding-right: 0 !important;}
+#top > .form {margin: 0 !important; padding: 0 !important; width: fit-content !important; background: transparent !important; border: 0 !important; box-shadow: none !important;}
+.brand {display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 600; color: var(--ink);}
+.tg {display: inline-block; background: #f0f0f0; color: #000 !important; text-decoration: none !important;
+     font-weight: 500; font-size: 15px; padding: 9px 16px; border-radius: 9px; white-space: nowrap;}
+.tg:hover {background: #c9c9c9;}
+
+.hero {display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px;
+       align-items: center; padding: 56px 0 32px;}
+.hero h1 {margin: 0; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.07; font-weight: 500;
+          letter-spacing: -.028em; color: var(--ink); text-wrap: balance;}
+.hero p {margin: 18px 0 0; color: var(--soft); font-size: 17px;}
+.wave {border: 1px solid #ffffff2b; border-radius: 16px; background: radial-gradient(120% 90% at 20% 0, #181818, #050505 62%);
+       box-shadow: 0 50px 90px -50px #000, 0 0 90px -40px #ffffff30; height: 190px; padding: 28px;
+       display: flex; align-items: center; justify-content: space-between; gap: 4px;}
+.wave i {flex: 1; max-width: 6px; height: var(--h); border-radius: 4px; background: linear-gradient(#fff, #6a6a6a);
+         animation: talk 1.8s ease-in-out infinite alternate; animation-delay: var(--d);}
+@keyframes talk {from {transform: scaleY(.3);} to {transform: scaleY(1);}}
+@media (prefers-reduced-motion: reduce) {.wave i {animation: none;}}
+
+.steps {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 8px 0 16px;}
+.steps div {border-top: 1px solid var(--line); padding-top: 16px;}
+.steps b {display: block; color: var(--ink); font-weight: 500; font-size: 17px; margin-bottom: 6px;}
+.steps span {color: var(--soft); font-size: 15px; line-height: 1.55;}
+
+.tab-container {gap: 4px; height: auto !important; padding-bottom: 10px;}
+.tab-container::after {display: none;}
+.tab-container button {border-radius: 9px !important; padding: 8px 16px !important; color: var(--soft) !important;}
+.tab-container button:hover {background: #ffffff12 !important; color: #fff !important;}
+.tab-container button.selected {background: #f0f0f0 !important; color: #000 !important;}
+.tab-container button.selected::after {display: none !important;}
+.tabitem {padding: 8px 0 0 !important; border: 0 !important;}
+
+.cols {gap: 20px !important; align-items: stretch !important;}
+.card {background: var(--panel) !important; border: 1px solid var(--line) !important; border-radius: 16px !important;
+       padding: 20px !important; gap: 14px !important; min-width: min(340px, 100%) !important;}
+.card > .form, .card .styler {background: transparent !important; border: 0 !important; box-shadow: none !important; gap: 14px !important;}
+.card h3 {margin: 0; font-size: 20px; font-weight: 500; letter-spacing: -.012em;}
+.card textarea, .card input[type=text] {border: 1px solid var(--line) !important; border-radius: 9px !important;}
+.card textarea:focus, .card input[type=text]:focus {border-color: #ffffff73 !important;}
+button.primary {min-height: 48px; border-radius: 9px !important; font-weight: 600 !important;}
+button.secondary {border-radius: 9px !important;}
+button:active {transform: scale(.98);}
+:focus-visible {outline: 2px solid #fff; outline-offset: 2px;}
+
+.gradio-container .html-container {padding: 0 !important;}
+.card .block:not(.card):has(textarea, input[type=text], input[type=checkbox], input[role=listbox]) {background: transparent !important; border: 0 !important; padding: 0 !important;}
+.card .wrap input {padding-left: 10px;}
+.card .wrap-inner {border: 1px solid var(--line); border-radius: 9px; background: #050505; padding: 4px 0;}
+#ui-lang .wrap {border: 1px solid var(--line) !important; border-radius: 9px;}
+.tabs {margin-top: 16px;}
+
+#foot {border-top: 1px solid var(--line); margin-top: 40px; padding-top: 20px; color: var(--soft); font-size: 14px;}
+#foot p {color: var(--soft); margin: 0 0 6px;}
+#foot a {color: var(--ink);}
+footer {display: none !important;}
+
+@media (max-width: 760px) {
+  .gradio-container {padding: 0 14px 24px !important;}
+  .hero {grid-template-columns: 1fr; gap: 28px; padding: 32px 0 24px;}
+  .wave {height: 120px; padding: 18px; gap: 2px;}
+  .steps {grid-template-columns: 1fr; gap: 16px;}
+  #top > #brand {flex-basis: 100% !important;}
+  #top #ui-lang {width: 130px !important;}
+  .tg {font-size: 14px; padding: 9px 12px;}
+  #top > .form, #top #ui-lang {flex: 0 0 130px !important; width: 130px !important; margin: 0 !important;}
+  #top > .form > * {margin: 0 !important;}
+  .tab-container button {padding: 8px 10px !important; font-size: 14px !important;}
+}
+"""
+
+LOGO = ("<svg width='32' height='32' viewBox='0 0 56 56' aria-hidden='true'>"
+        "<rect width='56' height='56' rx='15' fill='#f0f0f0'/>"
+        "<g stroke='#000' stroke-width='4' stroke-linecap='round'>"
         "<path d='M12 24v8M20 17v22M28 11v34M36 19v18M44 25v6'/></g></svg>")
 
 
@@ -349,7 +429,15 @@ def tr(key, ui):
 
 
 def header_html(ui):
-    return f"<div class='brand'>{LOGO}<div><h1>QVoice</h1><p>{tr('subtitle', ui)} · Qwile Software</p></div></div>"
+    return f"<div class='brand'>{LOGO}<span>QVoice</span></div>"
+
+
+def hero_html(ui):
+    heights = [22, 38, 60, 44, 78, 56, 92, 64, 40, 70, 100, 74, 50, 86, 62, 34, 58, 80, 48, 68, 90, 54, 36, 62, 44, 28, 18]
+    bars = "".join(f"<i style='--h:{h}%;--d:-{(i * 7 % 18) / 10}s'></i>" for i, h in enumerate(heights))
+    by = {"ru": "от", "en": "by", "uk": "від"}[ui]
+    return (f"<div class='hero'><div><h1>{tr('subtitle', ui)}</h1><p>QVoice {by} Qwile Software</p></div>"
+            f"<div class='wave' aria-hidden='true'>{bars}</div></div>")
 
 
 def tg_html(ui):
@@ -407,6 +495,9 @@ def build_demo(tts: Qwen3TTSModel, ckpt: str, gen_kwargs_default: Dict[str, Any]
         speech_boxes.append(box)
         return box
 
+    def card():
+        return gr.Column(elem_classes="card")
+
     def output():
         audio = labeled(gr.Audio, "result", type="numpy", interactive=False)
         status = reg(gr.Textbox(label=tr("status", "ru"), value=tr("ready", "ru"), interactive=False), label="status")
@@ -423,27 +514,28 @@ def build_demo(tts: Qwen3TTSModel, ckpt: str, gen_kwargs_default: Dict[str, Any]
         except Exception as e:
             return fail(explain_error(e, ui))
 
-    theme = gr.themes.Soft(primary_hue="blue", secondary_hue="blue", neutral_hue="slate")
+    theme = gr.themes.Base(primary_hue="neutral", secondary_hue="neutral", neutral_hue="neutral")
 
-    with gr.Blocks(theme=theme, css=CSS, title="QVoice") as demo:
+    with gr.Blocks(theme=theme, css=CSS, head=HEAD, title="QVoice") as demo:
         with gr.Row(elem_id="top", equal_height=True):
-            with gr.Column(scale=4, min_width=300):
-                header = gr.HTML(header_html("ru"))
-            with gr.Column(scale=2, min_width=220):
-                tg = gr.HTML(tg_html("ru"))
-            with gr.Column(scale=2, min_width=180):
-                ui = labeled(gr.Dropdown, "ui_lang", value="ru", interactive=True,
-                             choices=[("Русский", "ru"), ("English", "en"), ("Українська", "uk")])
+            header = gr.HTML(header_html("ru"), elem_id="brand")
+            ui = reg(gr.Dropdown(label=tr("ui_lang", "ru"), value="ru", interactive=True, show_label=False,
+                                 container=False, elem_id="ui-lang",
+                                 choices=[("Русский", "ru"), ("English", "en"), ("Українська", "uk")]),
+                     label="ui_lang")
+            tg = gr.HTML(tg_html("ru"))
+
+        hero = gr.HTML(hero_html("ru"))
 
         if kind == "custom_voice":
-            with gr.Row():
-                with gr.Column():
+            with gr.Row(elem_classes="cols"):
+                with card():
                     text = labeled(gr.Textbox, "text", lines=5)
                     lang = speech_lang()
                     spk = labeled(gr.Dropdown, "speaker", choices=spk_choices, value=spks[0] if spks else None)
                     style = labeled(gr.Textbox, "instruct", lines=2)
                     btn = button("generate", variant="primary")
-                with gr.Column():
+                with card():
                     audio, status = output()
 
             def custom(ui_, text_, lang_, spk_, style_):
@@ -455,13 +547,13 @@ def build_demo(tts: Qwen3TTSModel, ckpt: str, gen_kwargs_default: Dict[str, Any]
             btn.click(custom, [ui, text, lang, spk, style], [audio, status])
 
         elif kind == "voice_design":
-            with gr.Row():
-                with gr.Column():
+            with gr.Row(elem_classes="cols"):
+                with card():
                     text = labeled(gr.Textbox, "text", lines=5)
                     lang = speech_lang()
                     desc = labeled(gr.Textbox, "design", lines=3)
                     btn = button("generate", variant="primary")
-                with gr.Column():
+                with card():
                     audio, status = output()
 
             def design(ui_, text_, lang_, desc_):
@@ -475,17 +567,17 @@ def build_demo(tts: Qwen3TTSModel, ckpt: str, gen_kwargs_default: Dict[str, Any]
             btn.click(design, [ui, text, lang, desc], [audio, status])
 
         else:
+            steps = gr.HTML(steps_html("ru"))
             with reg(gr.Tab(tr("tab_clone", "ru")), label="tab_clone"):
-                steps = gr.HTML(steps_html("ru"))
-                with gr.Row(equal_height=False):
-                    with gr.Column():
+                with gr.Row(elem_classes="cols"):
+                    with card():
                         h1 = reg(gr.Markdown("### " + tr("h_voice", "ru")), value="h_voice")
                         ref = labeled(gr.Audio, "ref_audio", type="numpy", sources=["upload", "microphone"])
                         ref_text = labeled(gr.Textbox, "ref_text", lines=3)
                         xvec = labeled(gr.Checkbox, "xvec", value=False)
                         save_btn = button("save")
                         saved = labeled(gr.File, "voice_file", interactive=False, visible=False)
-                    with gr.Column():
+                    with card():
                         h2 = reg(gr.Markdown("### " + tr("h_text", "ru")), value="h_text")
                         text = labeled(gr.Textbox, "text", lines=6)
                         lang = speech_lang()
@@ -493,13 +585,13 @@ def build_demo(tts: Qwen3TTSModel, ckpt: str, gen_kwargs_default: Dict[str, Any]
                         audio, status = output()
 
             with reg(gr.Tab(tr("tab_saved", "ru")), label="tab_saved"):
-                with gr.Row():
-                    with gr.Column():
+                with gr.Row(elem_classes="cols"):
+                    with card():
                         file_in = labeled(gr.File, "load_file", file_types=[".pt"])
                         text2 = labeled(gr.Textbox, "text", lines=5)
                         lang2 = speech_lang()
                         btn2 = button("generate", variant="primary")
-                    with gr.Column():
+                    with card():
                         audio2, status2 = output()
 
             def check_ref(ui_, ref_, ref_text_, xvec_):
@@ -576,12 +668,12 @@ def build_demo(tts: Qwen3TTSModel, ckpt: str, gen_kwargs_default: Dict[str, Any]
                 if comp in speech_boxes:
                     new["choices"] = lang_choices(ui_)
                 updates.append(gr.update(**new))
-            extra = [header_html(ui_), tg_html(ui_), footer_html(ui_)]
+            extra = [header_html(ui_), hero_html(ui_), tg_html(ui_), footer_html(ui_)]
             if kind == "base":
                 extra.append(steps_html(ui_))
             return extra + updates
 
-        fixed = [header, tg, footer] + ([steps] if kind == "base" else [])
+        fixed = [header, hero, tg, footer] + ([steps] if kind == "base" else [])
         ui.change(switch, ui, fixed + [c for c, _ in translated])
 
     return demo
