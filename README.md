@@ -20,8 +20,9 @@ python -m qwen_tts.cli.demo Qwen/Qwen3-TTS-12Hz-1.7B-Base --ip 127.0.0.1 --port 
 
 (open on command; startup takes approximately 3 minutes)
 
+py -3.12 -m venv "$HOME\qwen-tts"
+& "$HOME\qwen-tts\Scripts\Activate.ps1"
 qwen-tts-demo Qwen/Qwen3-TTS-12Hz-1.7B-Base --ip 127.0.0.1 --port 8000 --no-flash-attn
-
 ```
 
 Открыть: http://127.0.0.1:8000
