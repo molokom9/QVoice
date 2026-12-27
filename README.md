@@ -17,6 +17,11 @@ pip install qwen-tts
 pip install --force-reinstall torch torchaudio --index-url https://download.pytorch.org/whl/cu128
 
 python -m qwen_tts.cli.demo Qwen/Qwen3-TTS-12Hz-1.7B-Base --ip 127.0.0.1 --port 8000 --no-flash-attn
+
+(open on command; startup takes approximately 3 minutes)
+
+qwen-tts-demo Qwen/Qwen3-TTS-12Hz-1.7B-Base --ip 127.0.0.1 --port 8000 --no-flash-attn
+
 ```
 
 Открыть: http://127.0.0.1:8000
