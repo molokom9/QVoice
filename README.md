@@ -1,7 +1,5 @@
 <img width="1728" height="576" alt="Gemini_Generated_Image(5)" src="https://github.com/user-attachments/assets/86910eda-2f16-40cf-8778-d734afbf4884" />
 
-# QVoice
-
 Local **Qwen3-TTS** setup with a web UI for Windows (modified by **Qwile Software**).
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
