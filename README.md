@@ -78,6 +78,6 @@ qwen-tts-demo Qwen/Qwen3-TTS-12Hz-1.7B-Base --ip 127.0.0.1 --port 8000 --no-flas
 ## License & Credits
 
 - Base model: **Qwen3-TTS** ([Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0), The Alibaba Qwen team).
-- Modifications & packaging: **Qwile Software**.
+- Modifications & packaging: **Qwile Software** and **user110611**
 
 
