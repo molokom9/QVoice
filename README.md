@@ -26,6 +26,7 @@ winget install --id ChrisBagwell.SoX
 ### 2. Clone & Virtual Environment
 
 ```powershell
+cd $HOME
 git clone https://github.com/molokom9/QVoice.git
 cd QVoice
 
