@@ -1,0 +1,68 @@
+RUSSIAN
+
+QVoice — как пользоваться
+
+ЗАПУСК (PowerShell):
+cd C:\Users\k3955\qwen-tts\QVoice
+.venv\Scripts\Activate.ps1
+python -m qwen_tts.cli.demo Qwen/Qwen3-TTS-12Hz-1.7B-Base --ip 127.0.0.1 --port 8000 --no-flash-attn
+
+Открыть в браузере: http://127.0.0.1:8000
+
+КЛОНИРОВАНИЕ ГОЛОСА:
+1. Загрузите чистую запись голоса 10–15 сек (без музыки и шума).
+2. Впишите точный текст того, что звучит в записи.
+3. Выберите язык (русский/английский).
+4. Введите свой текст и нажмите генерацию.
+
+TELEGRAM-БОТ (MP3 → голосовое):
+В папке проекта есть telegram_bot/ — локальный бот, который конвертирует MP3 в голосовое Telegram (OGG/Opus).
+Запуск:
+pip install aiogram
+cd telegram_bot
+python bot.py
+Токен от @BotFather укажите в bot.py (BOT_TOKEN).
+Отправьте боту MP3 — получите голосовое.
+
+ПОЛЕЗНО:
+- PowerShell ругается на скрипты: Set-ExecutionPolicy -Scope Process Bypass
+- Мало видеопамяти: замените 1.7B на 0.6B
+- Модель (~4.5 ГБ) скачается при первом запуске
+- После перезапуска PowerShell активируйте .venv заново
+
+
+
+
+
+
+ENGLISH
+
+QVoice — How to use
+
+RUN (PowerShell):
+cd C:\Users\k3955\qwen-tts\QVoice
+.venv\Scripts\Activate.ps1
+python -m qwen_tts.cli.demo Qwen/Qwen3-TTS-12Hz-1.7B-Base --ip 127.0.0.1 --port 8000 --no-flash-attn
+
+Open in browser: http://127.0.0.1:8000
+
+VOICE CLONING:
+1. Upload a clean voice sample, 10–15 seconds (no music or noise).
+2. Enter the exact transcript of the sample.
+3. Select the language (Russian/English).
+4. Enter your text and click Generate.
+
+TELEGRAM BOT (MP3 → voice message):
+The project includes telegram_bot/ — a local bot that converts MP3 to a Telegram voice message (OGG/Opus).
+Run:
+pip install aiogram
+cd telegram_bot
+python bot.py
+Set your token from @BotFather in bot.py (BOT_TOKEN).
+Send an MP3 to the bot — you will get a voice message back.
+
+TIPS:
+- PowerShell blocks scripts: Set-ExecutionPolicy -Scope Process Bypass
+- Low VRAM: replace 1.7B with 0.6B
+- The model (~4.5 GB) is downloaded automatically on first launch
+- After restarting PowerShell, activate .venv again
